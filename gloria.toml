@@ -1,6 +1,6 @@
 id = "WingetUI"
 name = "WingetUI"
-version = "1.2.0"
+version = "1.2.1"
 main_exe = "WingetUI.exe"
 icon = "WingetUI.ico"
 accent = "#6366f1"
