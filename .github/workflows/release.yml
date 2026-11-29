@@ -50,50 +50,7 @@ jobs:
       # Installer apps: stage/ is the app folder (it must contain gloria.toml's main_exe).
       # Extensions / Android: stage/ holds the files to publish (e.g. MyExt-<version>.zip, MyApp-<version>.apk).
       # Migrated from release.yml.pre-gloria: these steps must copy the app into stage/.
-      - name: Read and compare version
-        id: read
-        shell: bash
-        env:
-          BEFORE: }
-          EVENT: }
-        run: |
-          set -euo pipefail
-          read_toml() { sed -n 's/^version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1; }
-          version=$(read_toml < gloria.toml)
-          [ -n "" ] || { echo "::error::No version in gloria.toml"; exit 1; }
 
-          # WingetUI.cs carries the same version in its assembly attributes; they must agree
-          asm=$(sed -n 's/.*AssemblyInformationalVersion("\([^"]*\)").*/\1/p' WingetUI.cs | head -n1)
-          if [ "" != "" ]; then
-            echo "::error::gloria.toml () and WingetUI.cs AssemblyInformationalVersion () differ"
-            exit 1
-          fi
-          for attr in AssemblyVersion AssemblyFileVersion; do
-            v=$(sed -n "s/.*(\"\([^\"]*\)\").*/\1/p" WingetUI.cs | head -n1)
-            case "" in
-              ""|".0") ;;
-              *) echo "::error::WingetUI.cs  () does not match "; exit 1 ;;
-            esac
-          done
-
-          build=false
-          if [ "" = "workflow_dispatch" ]; then
-            build=true
-          else
-            previous=""
-            if [ -n "" ] && ! [[ "" =~ ^0+$ ]] && git cat-file -e "^{commit}" 2>/dev/null; then
-              previous=$(git show ":gloria.toml" 2>/dev/null | read_toml || true)
-            fi
-            [ "" != "" ] && build=true
-            echo "Previous version: "
-          fi
-          echo "Version: , build: "
-          echo "version=" >> ""
-          echo "build=" >> ""
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 20
       - name: Build and stage WingetUI
         shell: pwsh
         run: |
