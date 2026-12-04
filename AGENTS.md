@@ -20,20 +20,16 @@ Windows desktop GUI for `winget` (install/upgrade/uninstall, search, update chec
 
 ## Personal Rules (Brain)
 - **Commit Format:** Write one plain sentence stating what changed and why; do not use `feat:`/`fix:`/`chore:` conventional-commit prefixes.
-- **Commit & Push Policy:** Never run `git commit`, `git tag`, or `git push` unless explicitly asked; never force-push to `main`. When the user says "commit and push", verify the build and tests pass, confirm version manifests are bumped and synced for code/packaging changes, commit on `main`, and push to `origin main` (no manual release tags; pushing to `main` triggers `.github/workflows/release.yml` to build with `gloria-setup` and publish to GitHub Releases).
-- **Path Privacy:** Always use `C:\Users\you` in documentation, comments, and examples; never hardcode the local machine's real username.
-- **Release Workflow Check:** Before pushing to `main`, check `.github/workflows/release.yml` against `.brain/github-actions.md` (runs on `push: branches: [main]`, builds and releases only when the version changed). If it's missing or set up differently, bring it in line in the same push and tell the user what changed.
-- **Window Chrome:** Disable native OS titlebars; build an integrated frameless titlebar with drag region, double-click maximize, and custom min/max/close controls.
-- **Desktop Shell Lock:** Lock the app shell to `100vw x 100vh` (`overflow: hidden`) with internal scroll panes and `user-select: none` on UI chrome.
-- **Scrollbars:** Ban raw OS scrollbars; use thin (4–6px) themed scrollbars with transparent tracks and zero layout shift.
-- **Interactive Controls:** Custom-style all form controls; define explicit `hover`, `active`, `focus-visible`, and `disabled` states with snappy 120–180ms transitions.
+- **Commit & Push Policy:** Never run `git commit`, `git tag`, or `git push` unless explicitly asked; never force-push to `main`. When the user says "commit and push", verify the build and tests pass, commit on `main`, and push to `origin main`. Pushing never releases anything.
+- **Releases:** Only through `/gloria-github-release` (`brain release`); never create release tags or releases by hand.
+- **Path Privacy:** Always use `C:\Users\you` in documentation, comments, and examples—never hardcode the local machine's real username.
+- **Release Workflow:** `.github/workflows/release.yml` is a copy of `GloriaSetup/templates/release.yml`; edit only its `build` job (see `.brain/github-actions.md`).
 - **Git Branching:** Never create new branches or git worktrees. Always work directly on `main` until explicitly told otherwise.
-- **Versioning (Minimal Changes):** When runtime code or packaging changes, bump the alpha number by `+1` (e.g., `0.1.0-alpha.1` -> `0.1.0-alpha.2`) across all version manifests at most once per uncommitted change set (check `git diff HEAD` first; if the working tree version is already ahead of `HEAD`, do not bump again). Skip bumps on docs-only or read-only tasks.
-- **Versioning (Major/Minor Changes):** Before changing minor/major versions or dropping `-alpha` on breaking or major feature work, stop and ask for the exact target version.
+- **Versioning:** Never bump versions during normal work. The user picks the version at release time and `/gloria-github-release` sets it in every version file at once; keep version files in sync with each other otherwise.
 
 ## Playbooks (Read Before Task)
 - **Building & Packaging:** Read `.brain/building-the-project.md` before packaging, compiling release binaries, or building an installer.
-- **GitHub Actions & Releases:** Read `.brain/github-actions.md` before creating/modifying `.github/workflows/*.yml`, setting up release automation, or preparing a first release push.
+- **GitHub Actions & Releases:** Read `.brain/github-actions.md` before creating/modifying `.github/workflows/*.yml`, setting up release automation, or debugging a failed release.
 
 ## Repo Guardrails & Gotchas
 - **C# 5 Only:** `build.ps1` uses `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`: no `$"..."`, `?.`, `??=`, `nameof`, expression-bodied members, `out var`, or tuples. Use `string.Format` and explicit null checks.
@@ -50,4 +46,4 @@ Windows desktop GUI for `winget` (install/upgrade/uninstall, search, update chec
 - For UI/bridge changes, launch `.\WingetUI.exe` (with `--devtools` if needed) and exercise the affected view.
 - For code/packaging changes, versions match across all three `WingetUI.cs` assembly attributes and `gloria.toml` (the Release workflow fails if they differ).
 
-<!-- brain-sync: 5f20fae6c0e6 -->
+<!-- brain-sync: 5c5ab84327c4 repo: 21cdd193d2d1 -->
